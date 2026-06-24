@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepResearch — New Query</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">DR</span> DeepResearch</div>
+    <nav class="nav">
+      <a class="active" href="01-query.html">Research</a>
+      <a href="05-history.html">History</a>
+      <a href="index.html">Mockups</a>
+    </nav>
+    <div class="grow"></div>
+    <span class="chip">⌘K</span>
+    <span class="badge"><span class="dot"></span> 1,550 free tool-hrs left</span>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:48px; padding-bottom:64px;">
+  <div style="max-width:760px; margin:0 auto;">
+    <div class="eyebrow">Multi-agent research</div>
+    <h1>Ask a research question.</h1>
+    <p class="lede">A lead agent decomposes your query, spawns parallel subagents that search the web,
+      then synthesizes a written report with traceable citations.</p>
+
+    <div class="sp-24"></div>
+
+    <div class="panel">
+      <textarea class="field" placeholder="e.g. Compare the 2024–2026 commercial strategies of the top 3 AI inference chip vendors, with adoption signals and pricing.">Compare the 2024–2026 commercial strategies of the top 3 AI inference chip vendors, with adoption signals and pricing.</textarea>
+
+      <div class="sp-16"></div>
+      <div class="row wrap-w spread">
+        <div class="row wrap-w">
+          <span class="chip">Depth&nbsp; <b style="color:var(--text)">Standard</b></span>
+          <span class="chip">Effort&nbsp; <b style="color:var(--text)">high</b></span>
+          <span class="chip">Max subagents&nbsp; <b style="color:var(--text)">5</b></span>
+          <span class="chip">Recency&nbsp; <b style="color:var(--text)">≤ 18 mo</b></span>
+        </div>
+        <button class="btn primary">Start research →</button>
+      </div>
+    </div>
+
+    <div class="sp-24"></div>
+
+    <div class="grid-2">
+      <div class="panel tight">
+        <h3>How it runs</h3>
+        <div class="pipeline">
+          <div class="stage done"><div class="node">1</div><div class="lbl">Plan</div></div>
+          <div class="stage done"><div class="node">2</div><div class="lbl">Search</div></div>
+          <div class="stage done"><div class="node">3</div><div class="lbl">Synthesize</div></div>
+          <div class="stage done"><div class="node">4</div><div class="lbl">Cite</div></div>
+          <div class="stage done"><div class="node">5</div><div class="lbl">Deliver</div></div>
+        </div>
+        <div class="sp-16"></div>
+        <p class="note">Lead orchestrator (<span class="badge opus"><span class="dot"></span>opus-4-8</span>)
+          decomposes → 3–5 subagents (<span class="badge sonnet"><span class="dot"></span>sonnet-4-6</span>)
+          search Tavily in parallel → synthesizer + citation agent compose the report.</p>
+      </div>
+
+      <div class="panel tight">
+        <h3>Try an example</h3>
+        <div class="stack" style="gap:8px;">
+          <div class="card" style="padding:10px 12px; cursor:pointer;">State of solid-state battery commercialization in 2026</div>
+          <div class="card" style="padding:10px 12px; cursor:pointer;">Regulatory outlook for stablecoins across US / EU / APAC</div>
+          <div class="card" style="padding:10px 12px; cursor:pointer;">Who are the leading CRISPR delivery startups and their funding?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-24"></div>
+    <p class="note">Heads up: agentic research uses ~15× the tokens of a chat turn — best for high-value questions.</p>
+  </div>
+</main>
+</body>
+</html>

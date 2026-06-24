@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepResearch — Mockups</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">DR</span> DeepResearch</div>
+    <nav class="nav"><a class="active" href="index.html">Mockups</a></nav>
+    <div class="grow"></div>
+    <span class="note">UI mockups · static HTML</span>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:40px; padding-bottom:64px;">
+  <div class="eyebrow">Product mockups</div>
+  <h1>DeepResearch — screen gallery</h1>
+  <p class="lede">Clickable mockups of the multi-agent research product. Flow follows the
+    orchestrator-worker pipeline: <b>Plan → Parallel search → Synthesize → Cite → Deliver</b>.</p>
+
+  <div class="sp-24"></div>
+  <div class="gallery">
+    <a class="shot" href="01-query.html">
+      <div class="thumb">◵ Query input</div>
+      <div class="meta"><div class="n">01 · New query</div><div class="d">Landing + query box, depth/effort controls, examples.</div></div>
+    </a>
+    <a class="shot" href="02-research-progress.html">
+      <div class="thumb">⟳ Live run</div>
+      <div class="meta"><div class="n">02 · Research progress</div><div class="d">Pipeline stages, parallel subagent cards, lead log, metrics.</div></div>
+    </a>
+    <a class="shot" href="03-report.html">
+      <div class="thumb">▤ Cited report</div>
+      <div class="meta"><div class="n">03 · Final report</div><div class="d">Synthesized document with inline citations + source preview.</div></div>
+    </a>
+    <a class="shot" href="04-sources.html">
+      <div class="thumb">❝ Provenance</div>
+      <div class="meta"><div class="n">04 · Sources &amp; citations</div><div class="d">Claim ↔ source spans, by-subagent grouping, exports.</div></div>
+    </a>
+    <a class="shot" href="05-history.html">
+      <div class="thumb">▦ History</div>
+      <div class="meta"><div class="n">05 · History dashboard</div><div class="d">Past runs, status, tokens, cost, quality.</div></div>
+    </a>
+  </div>
+
+  <div class="sp-32"></div>
+  <div class="panel tight">
+    <h3>Notes</h3>
+    <p class="note">Self-contained static HTML (shared <span class="mono">assets/styles.css</span>, no external deps —
+      open any file in a browser). Model tiers shown: <span class="badge opus"><span class="dot"></span>opus-4-8</span> lead /
+      <span class="badge sonnet"><span class="dot"></span>sonnet-4-6</span> subagents /
+      <span class="badge haiku"><span class="dot"></span>haiku-4-5</span> routing. Content is illustrative.</p>
+  </div>
+</main>
+</body>
+</html>

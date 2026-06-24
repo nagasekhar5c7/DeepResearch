@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepResearch — History</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">DR</span> DeepResearch</div>
+    <nav class="nav">
+      <a href="01-query.html">Research</a>
+      <a class="active" href="05-history.html">History</a>
+      <a href="index.html">Mockups</a>
+    </nav>
+    <div class="grow"></div>
+    <button class="btn sm primary"><a href="01-query.html" style="color:inherit">+ New research</a></button>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:28px; padding-bottom:72px;">
+  <div class="eyebrow">Workspace</div>
+  <h1>Research history</h1>
+
+  <div class="sp-16"></div>
+  <div class="metrics">
+    <div class="metric"><div class="v">128</div><div class="l">total runs</div></div>
+    <div class="metric"><div class="v">96%</div><div class="l">claims sourced (avg)</div></div>
+    <div class="metric"><div class="v">2m 41s</div><div class="l">median time</div></div>
+    <div class="metric"><div class="v">$1.92</div><div class="l">median cost</div></div>
+  </div>
+
+  <div class="sp-24"></div>
+
+  <div class="panel">
+    <div class="row spread">
+      <div class="row wrap-w">
+        <span class="chip">Status: <b style="color:var(--text)">All</b></span>
+        <span class="chip">Range: <b style="color:var(--text)">Last 30d</b></span>
+      </div>
+      <input class="field" style="max-width:260px; padding:8px 12px;" placeholder="Search queries…">
+    </div>
+
+    <div class="sp-16"></div>
+    <table class="table">
+      <thead><tr>
+        <th>Query</th><th>Status</th><th>Subagents</th><th>Sources</th><th>Tokens</th><th>Cost</th><th>When</th>
+      </tr></thead>
+      <tbody>
+        <tr onclick="location.href='03-report.html'" style="cursor:pointer">
+          <td class="qcell">Top 3 AI inference chip vendors — commercial strategy <span class="faint">#4821</span></td>
+          <td><span class="badge ok"><span class="dot"></span>complete</span></td>
+          <td>5</td><td>14</td><td>312k</td><td>$1.84</td><td class="muted">just now</td>
+        </tr>
+        <tr onclick="location.href='02-research-progress.html'" style="cursor:pointer">
+          <td class="qcell">Solid-state battery commercialization 2026 <span class="faint">#4820</span></td>
+          <td><span class="badge run"><span class="dot"></span>running</span></td>
+          <td>4</td><td>—</td><td>118k</td><td>$0.71</td><td class="muted">1m ago</td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="qcell">Stablecoin regulatory outlook — US / EU / APAC <span class="faint">#4814</span></td>
+          <td><span class="badge ok"><span class="dot"></span>complete</span></td>
+          <td>6</td><td>21</td><td>403k</td><td>$2.41</td><td class="muted">2h ago</td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="qcell">Leading CRISPR delivery startups &amp; funding <span class="faint">#4799</span></td>
+          <td><span class="badge ok"><span class="dot"></span>complete</span></td>
+          <td>3</td><td>12</td><td>188k</td><td>$1.12</td><td class="muted">yesterday</td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="qcell">EU AI Act enforcement timeline &amp; penalties <span class="faint">#4781</span></td>
+          <td><span class="badge warn"><span class="dot"></span>partial</span></td>
+          <td>4</td><td>9</td><td>241k</td><td>$1.45</td><td class="muted">2d ago</td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="qcell">Humanoid robotics — 2026 deployment landscape <span class="faint">#4760</span></td>
+          <td><span class="badge ok"><span class="dot"></span>complete</span></td>
+          <td>5</td><td>17</td><td>356k</td><td>$2.08</td><td class="muted">3d ago</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sp-16"></div>
+  <p class="note">Runs and traces also flow to LangSmith — offline golden-set scoring (50 queries) + online LLM-as-judge.</p>
+</main>
+</body>
+</html>

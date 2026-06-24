@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepResearch — Running</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">DR</span> DeepResearch</div>
+    <nav class="nav">
+      <a class="active" href="01-query.html">Research</a>
+      <a href="05-history.html">History</a>
+      <a href="index.html">Mockups</a>
+    </nav>
+    <div class="grow"></div>
+    <span class="badge run"><span class="dot"></span> Running · 00:42</span>
+    <button class="btn sm ghost">Stop</button>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:28px; padding-bottom:64px;">
+  <div class="row spread wrap-w">
+    <div>
+      <div class="eyebrow">Run #4821 · in progress</div>
+      <h1 style="max-width:760px;">Compare the 2024–2026 commercial strategies of the top 3 AI inference chip vendors</h1>
+    </div>
+    <div class="row">
+      <span class="badge opus"><span class="dot"></span>lead opus-4-8</span>
+      <span class="badge sonnet"><span class="dot"></span>4× sonnet-4-6</span>
+      <span class="badge haiku"><span class="dot"></span>haiku-4-5 router</span>
+    </div>
+  </div>
+
+  <div class="sp-24"></div>
+
+  <!-- pipeline -->
+  <div class="panel">
+    <div class="pipeline">
+      <div class="stage done"><div class="node">✓</div><div class="lbl">Plan</div></div>
+      <div class="stage active"><div class="node">●</div><div class="lbl">Parallel search</div></div>
+      <div class="stage"><div class="node">3</div><div class="lbl">Synthesize</div></div>
+      <div class="stage"><div class="node">4</div><div class="lbl">Citations</div></div>
+      <div class="stage"><div class="node">5</div><div class="lbl">Deliver</div></div>
+    </div>
+  </div>
+
+  <div class="sp-16"></div>
+
+  <div class="grid-2">
+    <!-- subagents -->
+    <div class="stack">
+      <div class="row spread">
+        <h2 style="margin:0;">Subagents <span class="muted" style="font-weight:400;">· 4 active</span></h2>
+        <span class="note">spawned by lead · independent context windows</span>
+      </div>
+      <div class="agents">
+        <div class="card agent" style="border-left-color:var(--sonnet)">
+          <div class="ahead"><span class="title">SA-1 · NVIDIA</span><span class="badge run"><span class="dot"></span>searching</span></div>
+          <div class="task">Datacenter inference roadmap, Blackwell pricing, hyperscaler commitments.</div>
+          <div class="bar"><i style="width:72%"></i></div>
+          <div class="toolline">tavily_search ×7 · fetch ×4 · 38.2k tok</div>
+        </div>
+        <div class="card agent" style="border-left-color:var(--sonnet)">
+          <div class="ahead"><span class="title">SA-2 · AMD</span><span class="badge run"><span class="dot"></span>searching</span></div>
+          <div class="task">MI300/MI325 adoption, ROCm traction, design wins vs. price.</div>
+          <div class="bar"><i style="width:54%"></i></div>
+          <div class="toolline">tavily_search ×6 · fetch ×3 · 29.7k tok</div>
+        </div>
+        <div class="card agent" style="border-left-color:var(--haiku)">
+          <div class="ahead"><span class="title">SA-3 · Custom ASIC</span><span class="badge ok"><span class="dot"></span>done</span></div>
+          <div class="task">TPU / Trainium / Maia in-house strategies and cost framing.</div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <div class="toolline">tavily_search ×9 · fetch ×5 · returned 11 findings</div>
+        </div>
+        <div class="card agent" style="border-left-color:var(--sonnet)">
+          <div class="ahead"><span class="title">SA-4 · Pricing</span><span class="badge run"><span class="dot"></span>searching</span></div>
+          <div class="task">Cross-vendor $/token & $/GPU-hr signals from cloud listings.</div>
+          <div class="bar"><i style="width:41%"></i></div>
+          <div class="toolline">tavily_search ×5 · fetch ×2 · 22.1k tok</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- lead reasoning + metrics -->
+    <div class="stack">
+      <div class="panel tight">
+        <h3>Lead orchestrator log</h3>
+        <div class="log">
+          <div class="ln"><span class="t">00:03</span> <span class="k">plan</span> decompose → 3 vendor tracks + 1 pricing track</div>
+          <div class="ln"><span class="t">00:05</span> <span class="k">memory</span> saved strategy (avoid 200k ctx loss)</div>
+          <div class="ln"><span class="t">00:06</span> <span class="k">spawn</span> SA-1..SA-4 with task briefs</div>
+          <div class="ln"><span class="t">00:31</span> <span class="k">recv</span> SA-3 returned 11 findings</div>
+          <div class="ln"><span class="t">00:42</span> <span class="k">wait</span> SA-1, SA-2, SA-4 in flight…</div>
+        </div>
+      </div>
+
+      <div class="panel tight">
+        <h3>Run metrics</h3>
+        <div class="metrics" style="grid-template-columns:repeat(2,1fr)">
+          <div class="metric"><div class="v">27</div><div class="l">tool calls</div></div>
+          <div class="metric"><div class="v">118k</div><div class="l">tokens</div></div>
+          <div class="metric"><div class="v">4 / 5</div><div class="l">subagents</div></div>
+          <div class="metric"><div class="v">$0.71</div><div class="l">est. cost</div></div>
+        </div>
+      </div>
+
+      <div class="panel tight">
+        <h3>Engine</h3>
+        <p class="note">LangGraph graph · Anthropic SDK (adaptive thinking, streamed) · Tavily search tool.
+          Subagents run with isolated context; findings consolidated back to the lead before synthesis.</p>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
