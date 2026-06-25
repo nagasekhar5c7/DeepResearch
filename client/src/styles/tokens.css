@@ -1,0 +1,38 @@
+/* DeepResearch — design tokens (ported from Documentation/mockups/assets/styles.css) */
+:root {
+  --bg:        #0b0e14;
+  --bg-2:      #11151f;
+  --panel:     #151b27;
+  --panel-2:   #1b2331;
+  --border:    #25304180;
+  --border-s:  #2c3850;
+  --text:      #e6ebf2;
+  --muted:     #8a97ab;
+  --faint:     #5b6678;
+  --accent:    #6ea8fe;   /* DeepResearch blue */
+  --accent-2:  #8b7bf0;   /* synthesis violet */
+  --opus:      #f0a35e;   /* opus tier */
+  --sonnet:    #6ea8fe;   /* sonnet tier */
+  --haiku:     #5ad1a6;   /* haiku tier */
+  --ok:        #5ad1a6;
+  --warn:      #f0c65e;
+  --run:       #6ea8fe;
+  --radius:    12px;
+  --mono:      ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans:      -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(1200px 600px at 70% -10%, #16203a 0%, var(--bg) 55%) no-repeat, var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
