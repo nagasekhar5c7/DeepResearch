@@ -70,8 +70,12 @@ export function QueryScreen() {
   async function start() {
     const q = query.trim();
     if (!q || createRun.isPending) return;
-    const { id } = await createRun.mutateAsync({ query: q, controls });
-    navigate(`/runs/${id}`);
+    try {
+      const { id } = await createRun.mutateAsync({ query: q, controls });
+      navigate(`/runs/${id}`);
+    } catch {
+      // surfaced via createRun.isError below
+    }
   }
 
   return (
@@ -138,6 +142,14 @@ export function QueryScreen() {
                 {createRun.isPending ? "Starting…" : "Start research →"}
               </button>
             </div>
+            {createRun.isError && (
+              <>
+                <div className="sp-8" />
+                <p className="note" role="alert" style={{ color: "var(--warn)" }}>
+                  Couldn't start the run. Check the connection and try again.
+                </p>
+              </>
+            )}
           </div>
 
           <div className="sp-24" />

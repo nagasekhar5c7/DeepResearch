@@ -5,11 +5,16 @@ import { Metrics } from "../components/Metrics";
 import { formatTokens } from "../lib/format";
 import { ReportDoc } from "../components/ReportDoc";
 import { SourceItem } from "../components/SourceItem";
+import { LoadError } from "../components/LoadError";
 import { useRun } from "../hooks/useRuns";
 
 export function ReportScreen() {
   const { id } = useParams<{ id: string }>();
-  const { data: run, isLoading } = useRun(id);
+  const { data: run, isLoading, isError } = useRun(id);
+
+  if (isError) {
+    return <LoadError id={id} kind="report" />;
+  }
 
   if (isLoading || !run) {
     return (

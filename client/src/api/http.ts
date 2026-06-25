@@ -51,7 +51,9 @@ export const httpApi: DeepResearchApi = {
         handlers.onError?.(err);
       }
     };
-    es.onerror = (e) => handlers.onError?.(e);
+    es.onerror = (e) => {
+      if (es.readyState === EventSource.CLOSED) handlers.onError?.(e);
+    };
     return () => es.close();
   },
 };

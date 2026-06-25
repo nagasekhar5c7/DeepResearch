@@ -6,6 +6,7 @@ import { AgentCard } from "../components/AgentCard";
 import { Badge } from "../components/Badge";
 import { Metrics } from "../components/Metrics";
 import { formatTokens } from "../lib/format";
+import { LoadError } from "../components/LoadError";
 import { useRun } from "../hooks/useRuns";
 import { useRunStream } from "../hooks/useRunStream";
 
@@ -13,7 +14,7 @@ export function ProgressScreen() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const stream = useRunStream(id);
-  const { data: run } = useRun(id);
+  const { data: run, isError } = useRun(id);
 
   // When the run completes, advance to the report.
   useEffect(() => {
@@ -22,6 +23,10 @@ export function ProgressScreen() {
       return () => clearTimeout(t);
     }
   }, [run?.status, stream, id, navigate]);
+
+  if (isError || stream === "error") {
+    return <LoadError id={id} kind="run" />;
+  }
 
   if (!run) {
     return (

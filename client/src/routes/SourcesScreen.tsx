@@ -4,6 +4,7 @@ import { Topbar } from "../components/Topbar";
 import { Badge } from "../components/Badge";
 import { Metrics } from "../components/Metrics";
 import { SourceItem } from "../components/SourceItem";
+import { LoadError } from "../components/LoadError";
 import { useRun } from "../hooks/useRuns";
 import type { Source } from "../api";
 
@@ -20,7 +21,7 @@ function bySubagent(sources: Source[]) {
 export function SourcesScreen() {
   const { id } = useParams<{ id: string }>();
   const { hash } = useLocation();
-  const { data: run, isLoading } = useRun(id);
+  const { data: run, isLoading, isError } = useRun(id);
 
   // Honor #s<n> deep-links from the report's citation markers.
   useEffect(() => {
@@ -34,6 +35,10 @@ export function SourcesScreen() {
       return () => clearTimeout(t);
     }
   }, [hash, run]);
+
+  if (isError) {
+    return <LoadError id={id} kind="sources" />;
+  }
 
   if (isLoading || !run) {
     return (
