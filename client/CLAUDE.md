@@ -7,7 +7,7 @@ React + Vite + TypeScript single-page app. Submits a research query to the
 - React + Vite + TypeScript
 - **React Router** — client-side routing across the 5 screens
 - **TanStack Query** — server-state, fetching, caching, request lifecycle
-- **CSS Modules** + shared design tokens (see Design system)
+- **Global CSS** — `styles/tokens.css` (design tokens) + `styles/global.css` (mockup classes); see Design system
 - **SSE (EventSource)** — server→client streaming for the live run
 - Playwright for end-to-end functional tests
 
@@ -16,7 +16,7 @@ React + Vite + TypeScript single-page app. Submits a research query to the
 client/
 ├── src/
 │   ├── routes/        # one component per screen (Query, Progress, Report, Sources, History)
-│   ├── components/    # shared UI (Topbar, Pipeline, AgentCard, Badge, Metrics, SourceItem, ReportDoc)
+│   ├── components/    # shared UI (Topbar, Pipeline, AgentCard, Badge, Metrics, SourceItem, ReportDoc, LoadError)
 │   ├── api/           # backend contract: types · mock · http · index (selector) · fixtures
 │   ├── hooks/         # TanStack Query hooks (useRuns), useRunStream (SSE → cache)
 │   ├── lib/           # small helpers (format)
@@ -88,13 +88,14 @@ the UI mockups at [../Documentation/mockups/](../Documentation/mockups/)
 
 ## Run controls (screen 01)
 The query form exposes the knobs that configure the engine run:
-- **Depth** — e.g. Standard / Deep
-- **Effort** — thinking effort (e.g. high)
+- **Depth** — Standard / Deep
+- **Effort** — thinking effort (low / medium / high)
 - **Max subagents** — parallel subagent cap (3–5)
+- **Recency** — search recency window in months (6 / 12 / 18 / 24)
 
 ## Live run (screen 02)
 The progress view is streaming-first. Render incrementally as the server streams:
-- **Pipeline stages** — decompose → search → synthesize → cite, with done/active state
+- **Pipeline stages** — Plan → Parallel search → Synthesize → Citations → Deliver, with done/active state
 - **Subagent cards** — one per parallel subagent (sonnet-4-6), with status badges
 - **Lead orchestrator log** — plan + spawn events
 - **Run metrics** — tokens, cost, elapsed
