@@ -1,7 +1,8 @@
 """Pydantic request/response models — the wire contract with the client."""
+
 from __future__ import annotations
 
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -30,7 +31,7 @@ class Metrics(BaseModel):
     tokens: int = 0
     cost: float = 0.0
     elapsed: float = 0.0
-    quality: Optional[float] = None
+    quality: float | None = None
 
 
 class SourceSpan(BaseModel):
@@ -47,9 +48,9 @@ class RunDetail(BaseModel):
     query: str
     status: RunStatus
     controls: RunControls
-    markdown: Optional[str] = None
+    markdown: str | None = None
     metrics: Metrics = Field(default_factory=Metrics)
-    error: Optional[str] = None
+    error: str | None = None
     created_at: str
 
 

@@ -39,7 +39,9 @@ def test_run_completes_and_persists_report(client):
 
 def test_sources_after_completion(client):
     controls = {"max_subagents": 4}
-    run_id = client.post("/runs", json={"query": "q", "controls": controls}).json()["id"]
+    run_id = client.post("/runs", json={"query": "q", "controls": controls}).json()[
+        "id"
+    ]
     wait_for_status(client, run_id)
     r = client.get(f"/runs/{run_id}/sources")
     assert r.status_code == 200

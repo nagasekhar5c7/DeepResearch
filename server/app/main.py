@@ -1,4 +1,5 @@
 """FastAPI app assembly: lifespan, middleware, routes, engine wiring."""
+
 from __future__ import annotations
 
 from contextlib import asynccontextmanager

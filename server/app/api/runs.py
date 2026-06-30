@@ -2,6 +2,7 @@
 
 Paths mirror client/CLAUDE.md; do not rename without updating the client doc.
 """
+
 from __future__ import annotations
 
 import uuid
@@ -71,7 +72,9 @@ async def stream_run(run_id: str, request: Request) -> StreamingResponse:
         if channel is None:
             row = state.store.get_run(run_id)
             if row and row["status"] == "error":
-                yield RunEvent(EventType.ERROR, {"message": row.get("error") or ""}).sse()
+                yield RunEvent(
+                    EventType.ERROR, {"message": row.get("error") or ""}
+                ).sse()
             else:
                 yield RunEvent(EventType.DONE, {"run_id": run_id}).sse()
             return

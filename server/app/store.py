@@ -1,4 +1,5 @@
 """SQLite persistence for runs, reports, and source spans."""
+
 from __future__ import annotations
 
 import json
@@ -6,7 +7,8 @@ import sqlite3
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
+
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -79,8 +81,8 @@ class Store:
         run_id: str,
         status: str,
         *,
-        error: Optional[str] = None,
-        metrics: Optional[dict[str, Any]] = None,
+        error: str | None = None,
+        metrics: dict[str, Any] | None = None,
     ) -> None:
         m = metrics or {}
         with self._lock, self._connect() as conn:
@@ -128,7 +130,7 @@ class Store:
             )
 
     # ---- reads --------------------------------------------------------------
-    def get_run(self, run_id: str) -> Optional[dict[str, Any]]:
+    def get_run(self, run_id: str) -> dict[str, Any] | None:
         with self._lock, self._connect() as conn:
             row = conn.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
             if row is None:
@@ -162,7 +164,7 @@ class Store:
             )
 
     @staticmethod
-    def _run_dict(row: sqlite3.Row, *, markdown: Optional[str] = None) -> dict[str, Any]:
+    def _run_dict(row: sqlite3.Row, *, markdown: str | None = None) -> dict[str, Any]:
         return {
             "id": row["id"],
             "query": row["query"],

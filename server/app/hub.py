@@ -5,10 +5,11 @@ Each run gets a :class:`RunChannel` that buffers every event. Subscribers
 that connects mid-run still sees the full pipeline. Channels are evicted when the
 run completes; persisted results live in SQLite for late-connecting clients.
 """
+
 from __future__ import annotations
 
 import asyncio
-from typing import AsyncIterator
+from collections.abc import AsyncIterator
 
 from .engine.events import RunEvent
 

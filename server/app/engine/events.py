@@ -1,4 +1,5 @@
 """Event types streamed from the engine and serialized as SSE frames."""
+
 from __future__ import annotations
 
 import json
@@ -7,13 +8,13 @@ from typing import Any
 
 
 class EventType:
-    STAGE = "stage"        # pipeline stage transition: {stage, status}
+    STAGE = "stage"  # pipeline stage transition: {stage, status}
     SUBAGENT = "subagent"  # subagent status: {id, topic, status}
-    LOG = "log"            # lead orchestrator log line: {line}
-    METRIC = "metric"      # running metrics: {tokens, cost, elapsed}
-    RESULT = "result"      # internal: final {markdown, sources, metrics}
-    DONE = "done"          # terminal success: {run_id}
-    ERROR = "error"        # terminal failure: {message}
+    LOG = "log"  # lead orchestrator log line: {line}
+    METRIC = "metric"  # running metrics: {tokens, cost, elapsed}
+    RESULT = "result"  # internal: final {markdown, sources, metrics}
+    DONE = "done"  # terminal success: {run_id}
+    ERROR = "error"  # terminal failure: {message}
 
     TERMINAL = frozenset({DONE, ERROR})
 

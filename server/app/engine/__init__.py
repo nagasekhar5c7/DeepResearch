@@ -5,6 +5,7 @@ The server runs the research engine *in-process*: it consumes an async stream of
 SSE. The real LangGraph engine and the test stub both implement the same
 ``EngineRunner`` protocol, so the server never imports Claude/Tavily directly.
 """
+
 from .events import EventType, RunEvent
 from .runner import EngineRunner
 

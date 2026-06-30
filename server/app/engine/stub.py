@@ -5,10 +5,12 @@ parallel subagent search → synthesize → cite → result) using placeholder d
 so the server is fully runnable and testable without API keys. Swap for the real
 engine by providing another ``EngineRunner`` to the app.
 """
+
 from __future__ import annotations
 
 import asyncio
-from typing import Any, AsyncGenerator
+from collections.abc import AsyncGenerator
+from typing import Any
 
 from .events import EventType, RunEvent
 
@@ -31,7 +33,9 @@ class StubEngineRunner:
         tokens = 0
         cost = 0.0
 
-        yield RunEvent(EventType.LOG, {"line": f"Lead orchestrator received query: {query!r}"})
+        yield RunEvent(
+            EventType.LOG, {"line": f"Lead orchestrator received query: {query!r}"}
+        )
         await self._tick()
 
         # 1. decompose
@@ -76,7 +80,12 @@ class StubEngineRunner:
         markdown = self._build_markdown(query, topics, sources)
         yield RunEvent(EventType.STAGE, {"stage": "cite", "status": "done"})
 
-        metrics = {"tokens": tokens, "cost": round(cost, 4), "elapsed": 0.0, "quality": 0.86}
+        metrics = {
+            "tokens": tokens,
+            "cost": round(cost, 4),
+            "elapsed": 0.0,
+            "quality": 0.86,
+        }
         yield RunEvent(
             EventType.RESULT,
             {"markdown": markdown, "sources": sources, "metrics": metrics},
@@ -99,7 +108,9 @@ class StubEngineRunner:
         return sources
 
     @staticmethod
-    def _build_markdown(query: str, topics: list[str], sources: list[dict[str, Any]]) -> str:
+    def _build_markdown(
+        query: str, topics: list[str], sources: list[dict[str, Any]]
+    ) -> str:
         lines = [f"# {query}", "", "## Summary", ""]
         for s in sources:
             lines.append(f"- {s['claim']} [{s['idx']}]")

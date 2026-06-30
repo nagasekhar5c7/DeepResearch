@@ -1,4 +1,5 @@
 """Centralized exception handling. No silent failures."""
+
 from __future__ import annotations
 
 from fastapi import FastAPI, Request
@@ -15,7 +16,9 @@ class AppError(Exception):
     status_code: int = 500
     code: str = "internal_error"
 
-    def __init__(self, message: str, *, status_code: int | None = None, code: str | None = None):
+    def __init__(
+        self, message: str, *, status_code: int | None = None, code: str | None = None
+    ):
         super().__init__(message)
         self.message = message
         if status_code is not None:
@@ -32,7 +35,9 @@ class NotFoundError(AppError):
 def install_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def _handle_app_error(_: Request, exc: AppError) -> JSONResponse:
-        log.warning("app_error", extra={"ctx_code": exc.code, "ctx_status": exc.status_code})
+        log.warning(
+            "app_error", extra={"ctx_code": exc.code, "ctx_status": exc.status_code}
+        )
         return JSONResponse(
             status_code=exc.status_code,
             content={"error": {"code": exc.code, "message": exc.message}},
@@ -43,5 +48,7 @@ def install_exception_handlers(app: FastAPI) -> None:
         log.exception("unhandled_exception")
         return JSONResponse(
             status_code=500,
-            content={"error": {"code": "internal_error", "message": "Internal server error"}},
+            content={
+                "error": {"code": "internal_error", "message": "Internal server error"}
+            },
         )

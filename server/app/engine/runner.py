@@ -5,9 +5,11 @@ async generator yielding :class:`RunEvent`. It must yield exactly one
 ``EventType.RESULT`` event carrying the final ``{markdown, sources, metrics}``;
 the orchestrator persists that and emits the terminal ``done`` to clients.
 """
+
 from __future__ import annotations
 
-from typing import Any, AsyncGenerator, Protocol, runtime_checkable
+from collections.abc import AsyncGenerator
+from typing import Any, Protocol, runtime_checkable
 
 from .events import RunEvent
 
@@ -16,5 +18,4 @@ from .events import RunEvent
 class EngineRunner(Protocol):
     async def run(
         self, run_id: str, query: str, controls: dict[str, Any]
-    ) -> AsyncGenerator[RunEvent, None]:
-        ...
+    ) -> AsyncGenerator[RunEvent, None]: ...

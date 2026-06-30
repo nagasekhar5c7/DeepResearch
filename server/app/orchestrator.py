@@ -5,6 +5,7 @@ run lifecycle: every progress event is published to the run's channel; the singl
 ``RESULT`` event is persisted to SQLite and converted into the terminal ``done``;
 any exception is persisted as ``error`` and surfaced to subscribers.
 """
+
 from __future__ import annotations
 
 import asyncio

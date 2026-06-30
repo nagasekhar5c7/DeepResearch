@@ -1,4 +1,5 @@
 """Runtime configuration, sourced from environment variables."""
+
 from __future__ import annotations
 
 import os
@@ -20,7 +21,9 @@ class Settings:
         ]
         self.log_level: str = os.getenv("DEEPRESEARCH_LOG_LEVEL", "INFO").upper()
         # Per-step delay for the stub engine runner (seconds); 0 in tests.
-        self.stub_step_delay: float = float(os.getenv("DEEPRESEARCH_STUB_DELAY", "0.05"))
+        self.stub_step_delay: float = float(
+            os.getenv("DEEPRESEARCH_STUB_DELAY", "0.05")
+        )
 
 
 def get_settings() -> Settings:
