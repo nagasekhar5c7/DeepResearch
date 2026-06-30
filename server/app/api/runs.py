@@ -33,6 +33,7 @@ async def create_run(body: RunCreate, request: Request) -> RunCreated:
     run_id = _new_run_id()
     controls = body.controls.model_dump()
     state.store.create_run(run_id, body.query, controls)
+    state.hub.channel(run_id)
     start_run(state, run_id=run_id, query=body.query, controls=controls)
     return RunCreated(id=run_id, status="running")
 
