@@ -8,7 +8,7 @@ engine by providing another ``EngineRunner`` to the app.
 from __future__ import annotations
 
 import asyncio
-from typing import Any, AsyncIterator
+from typing import Any, AsyncGenerator
 
 from .events import EventType, RunEvent
 
@@ -25,7 +25,7 @@ class StubEngineRunner:
 
     async def run(
         self, run_id: str, query: str, controls: dict[str, Any]
-    ) -> AsyncIterator[RunEvent]:
+    ) -> AsyncGenerator[RunEvent, None]:
         n = int(controls.get("max_subagents", 3))
         n = max(1, min(n, 5))
         tokens = 0

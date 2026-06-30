@@ -7,14 +7,14 @@ the orchestrator persists that and emits the terminal ``done`` to clients.
 """
 from __future__ import annotations
 
-from typing import Any, AsyncIterator, Protocol, runtime_checkable
+from typing import Any, AsyncGenerator, Protocol, runtime_checkable
 
 from .events import RunEvent
 
 
 @runtime_checkable
 class EngineRunner(Protocol):
-    def run(
+    async def run(
         self, run_id: str, query: str, controls: dict[str, Any]
-    ) -> AsyncIterator[RunEvent]:
+    ) -> AsyncGenerator[RunEvent, None]:
         ...

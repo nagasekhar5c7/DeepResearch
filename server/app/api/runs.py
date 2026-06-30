@@ -9,6 +9,7 @@ import uuid
 from fastapi import APIRouter, Request
 from fastapi.responses import StreamingResponse
 
+from ..engine.events import EventType, RunEvent
 from ..errors import NotFoundError
 from ..orchestrator import start_run
 from ..schemas import (
@@ -63,9 +64,16 @@ async def stream_run(run_id: str, request: Request) -> StreamingResponse:
     state = request.app.state
     if not state.store.run_exists(run_id):
         raise NotFoundError(f"run {run_id} not found")
-    channel = state.hub.channel(run_id)
+    channel = state.hub.get(run_id)
 
     async def event_source():
+        if channel is None:
+            row = state.store.get_run(run_id)
+            if row and row["status"] == "error":
+                yield RunEvent(EventType.ERROR, {"message": row.get("error") or ""}).sse()
+            else:
+                yield RunEvent(EventType.DONE, {"run_id": run_id}).sse()
+            return
         async for event in channel.subscribe():
             if await request.is_disconnected():
                 break

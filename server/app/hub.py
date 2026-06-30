@@ -2,8 +2,8 @@
 
 Each run gets a :class:`RunChannel` that buffers every event. Subscribers
 (SSE connections) replay buffered events then receive new ones live, so a client
-that connects mid-run still sees the full pipeline. Buffers are dropped when the
-run is forgotten (process restart); persisted results live in SQLite.
+that connects mid-run still sees the full pipeline. Channels are evicted when the
+run completes; persisted results live in SQLite for late-connecting clients.
 """
 from __future__ import annotations
 
@@ -55,3 +55,6 @@ class RunHub:
 
     def get(self, run_id: str) -> RunChannel | None:
         return self._channels.get(run_id)
+
+    def remove(self, run_id: str) -> None:
+        self._channels.pop(run_id, None)

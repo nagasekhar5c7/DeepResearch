@@ -8,9 +8,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-_LOCK = threading.Lock()
-
-
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -25,6 +22,7 @@ class Store:
 
     def __init__(self, db_path: Path | str):
         self.db_path = str(db_path)
+        self._lock = threading.Lock()
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.db_path)
@@ -33,7 +31,7 @@ class Store:
         return conn
 
     def init_db(self) -> None:
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             conn.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS runs (
@@ -69,7 +67,7 @@ class Store:
 
     # ---- writes -------------------------------------------------------------
     def create_run(self, run_id: str, query: str, controls: dict[str, Any]) -> None:
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             conn.execute(
                 "INSERT INTO runs (id, query, controls, status, created_at) "
                 "VALUES (?, ?, ?, 'running', ?)",
@@ -85,7 +83,7 @@ class Store:
         metrics: Optional[dict[str, Any]] = None,
     ) -> None:
         m = metrics or {}
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             conn.execute(
                 "UPDATE runs SET status = ?, error = ?, tokens = ?, cost = ?, "
                 "quality = ?, elapsed = ?, finished_at = ? WHERE id = ?",
@@ -102,7 +100,7 @@ class Store:
             )
 
     def save_report(self, run_id: str, markdown: str) -> None:
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             conn.execute(
                 "INSERT OR REPLACE INTO reports (run_id, markdown, created_at) "
                 "VALUES (?, ?, ?)",
@@ -110,7 +108,7 @@ class Store:
             )
 
     def save_sources(self, run_id: str, sources: list[dict[str, Any]]) -> None:
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             conn.execute("DELETE FROM sources WHERE run_id = ?", (run_id,))
             conn.executemany(
                 "INSERT INTO sources (run_id, idx, claim, title, url, quote, subagent) "
@@ -131,7 +129,7 @@ class Store:
 
     # ---- reads --------------------------------------------------------------
     def get_run(self, run_id: str) -> Optional[dict[str, Any]]:
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             row = conn.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
             if row is None:
                 return None
@@ -141,14 +139,14 @@ class Store:
         return self._run_dict(row, markdown=rep["markdown"] if rep else None)
 
     def list_runs(self, limit: int = 100) -> list[dict[str, Any]]:
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             rows = conn.execute(
                 "SELECT * FROM runs ORDER BY created_at DESC LIMIT ?", (limit,)
             ).fetchall()
         return [self._run_dict(r) for r in rows]
 
     def get_sources(self, run_id: str) -> list[dict[str, Any]]:
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             rows = conn.execute(
                 "SELECT idx, claim, title, url, quote, subagent FROM sources "
                 "WHERE run_id = ? ORDER BY idx",
@@ -157,7 +155,7 @@ class Store:
         return [dict(r) for r in rows]
 
     def run_exists(self, run_id: str) -> bool:
-        with _LOCK, self._connect() as conn:
+        with self._lock, self._connect() as conn:
             return (
                 conn.execute("SELECT 1 FROM runs WHERE id = ?", (run_id,)).fetchone()
                 is not None

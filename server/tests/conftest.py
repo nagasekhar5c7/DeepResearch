@@ -20,6 +20,16 @@ def client(settings):
         yield c
 
 
+@pytest.fixture
+def streaming_client(tmp_path):
+    s = Settings()
+    s.db_path = tmp_path / "test.db"
+    s.stub_step_delay = 0.02  # non-zero so subscriber connects while run is active
+    app = create_app(settings=s)
+    with TestClient(app) as c:
+        yield c
+
+
 def wait_for_status(client, run_id, target="done", attempts=100):
     """Poll the run until it reaches target status; each GET drives the loop."""
     for _ in range(attempts):

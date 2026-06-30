@@ -56,9 +56,9 @@ def test_history_lists_runs(client):
     assert any(r["id"] == id1 and r["status"] == "done" for r in rows)
 
 
-def test_stream_emits_pipeline_and_done(client):
-    run_id = client.post("/runs", json={"query": "stream me"}).json()["id"]
-    with client.stream("GET", f"/runs/{run_id}/stream") as resp:
+def test_stream_emits_pipeline_and_done(streaming_client):
+    run_id = streaming_client.post("/runs", json={"query": "stream me"}).json()["id"]
+    with streaming_client.stream("GET", f"/runs/{run_id}/stream") as resp:
         assert resp.status_code == 200
         assert resp.headers["content-type"].startswith("text/event-stream")
         text = "".join(resp.iter_text())

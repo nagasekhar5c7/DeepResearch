@@ -60,6 +60,8 @@ def start_run(app_state, *, run_id: str, query: str, controls: dict) -> asyncio.
             controls=controls,
         )
     )
+    hub = app_state.hub
     app_state.tasks.add(task)
     task.add_done_callback(app_state.tasks.discard)
+    task.add_done_callback(lambda _: hub.remove(run_id))
     return task
