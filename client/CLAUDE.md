@@ -5,7 +5,7 @@ React + Vite + TypeScript single-page app. Submits a research query to the
 
 ## Stack
 - React + Vite + TypeScript
-- **React Router** — client-side routing across the 5 screens
+- **React Router** — client-side routing across the login + 5 research screens, with a client-side auth gate
 - **TanStack Query** — server-state, fetching, caching, request lifecycle
 - **Global CSS** — `styles/tokens.css` (design tokens) + `styles/global.css` (mockup classes); see Design system
 - **SSE (EventSource)** — server→client streaming for the live run
