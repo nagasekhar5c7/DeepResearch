@@ -39,10 +39,21 @@ export function useRunStream(id: string | undefined): StreamState {
     if (!id) return;
     setState("open");
 
-    // Ensure the run is in cache before events arrive (cheap on the mock).
+    // REST and SSE arrive independently: buffer any stream events that land
+    // before the initial snapshot, then fold them onto it. The seed never
+    // clobbers state the stream has already reduced in (prev ?? run).
+    let seeded = false;
+    const pending: RunStreamEvent[] = [];
+
     api
       .getRun(id)
-      .then((run) => qc.setQueryData(qk.run(id), run))
+      .then((run) => {
+        seeded = true;
+        qc.setQueryData<RunDetail>(qk.run(id), (prev) =>
+          pending.reduce(reduce, prev ?? run)
+        );
+        pending.length = 0;
+      })
       .catch(() => {});
 
     const unsubscribe = api.streamRun(id, {
@@ -52,6 +63,10 @@ export function useRunStream(id: string | undefined): StreamState {
           api.getRun(id).then((run) => qc.setQueryData(qk.run(id), run)).catch(() => {});
           qc.invalidateQueries({ queryKey: qk.sources(id) });
           setState("done");
+          return;
+        }
+        if (!seeded) {
+          pending.push(ev);
           return;
         }
         qc.setQueryData<RunDetail>(qk.run(id), (prev) => (prev ? reduce(prev, ev) : prev));
