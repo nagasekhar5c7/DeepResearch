@@ -11,7 +11,7 @@ FastAPI service. Exposes the research API, validates requests, invokes the
 - **SSE** — `text/event-stream` for the live run
 - pytest for unit/integration tests (TDD)
 
-## Local setup (TODO: finalize once scaffolded)
+## Local setup
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -19,30 +19,46 @@ uvicorn app.main:app --reload
 pytest
 ```
 
-## Project structure (target)
+### Environment variables
+| Variable | Default | Purpose |
+|---|---|---|
+| `DEEPRESEARCH_DB` | `server/deepresearch.db` | SQLite file path |
+| `DEEPRESEARCH_CORS` | `http://localhost:5173` | Comma-separated allowed origins |
+| `DEEPRESEARCH_LOG_LEVEL` | `INFO` | Logging level |
+| `DEEPRESEARCH_STUB_DELAY` | `0.05` | Per-step delay (s) for the stub engine |
+
+## Project structure
 ```
 server/
 ├── app/
-│   ├── main.py        # FastAPI app, router mount, middleware (logging, exceptions, CORS)
-│   ├── api/           # route handlers (runs, history, stream)
-│   ├── schemas/       # Pydantic request/response models
-│   ├── engine/        # adapter: invoke engine graph, map its events → SSE frames
-│   ├── store/         # SQLite persistence (runs, reports, sources)
-│   ├── logging.py     # structured logging config
-│   └── errors.py      # centralized exception handlers
-└── tests/             # pytest unit + integration
+│   ├── main.py          # FastAPI app factory, lifespan, middleware (CORS), router mount
+│   ├── config.py        # Settings from env vars
+│   ├── orchestrator.py  # background task: drive engine events → hub + SQLite
+│   ├── hub.py           # in-memory pub/sub (RunChannel, RunHub) for SSE fan-out
+│   ├── schemas.py       # Pydantic request/response models (wire contract)
+│   ├── store.py         # SQLite persistence (runs, reports, sources)
+│   ├── logging.py       # structured JSON logging config
+│   ├── errors.py        # centralized exception handlers
+│   ├── api/
+│   │   └── runs.py      # route handlers: POST /runs, GET /runs, /stream, /sources
+│   └── engine/
+│       ├── runner.py    # EngineRunner protocol (interface for real + stub runners)
+│       ├── events.py    # RunEvent dataclass + EventType constants
+│       └── stub.py      # StubEngineRunner: full fake pipeline, no API keys needed
+└── tests/               # pytest unit + integration
 ```
 
 ## API contract (keep in sync with [../client/CLAUDE.md](../client/CLAUDE.md))
 | Method | Path | Purpose |
 |---|---|---|
-| `POST` | `/runs` | submit query + run controls (depth, effort, max_subagents) → `{ id }`; kicks off the engine run |
+| `GET` | `/health` | liveness probe → `{ status: "ok" }` |
+| `POST` | `/runs` | submit query + run controls (depth, effort, max_subagents) → `{ id, status }`; kicks off the engine run |
 | `GET` | `/runs/:id/stream` | SSE event stream — pipeline stages, subagent cards, lead log, metrics, tokens |
 | `GET` | `/runs/:id` | run status + final report |
 | `GET` | `/runs/:id/sources` | claim ↔ source spans |
 | `GET` | `/runs` | history list (status, tokens, cost, quality) |
 
-Request/response shapes are Pydantic models in `app/schemas/`. The client expects
+Request/response shapes are Pydantic models in `app/schemas.py`. The client expects
 these exact paths — do not rename without updating the client doc too.
 
 ## Streaming (engine → SSE)
