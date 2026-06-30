@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { seedAuth } from "./helpers";
+
+test.beforeEach(async ({ page }) => {
+  await seedAuth(page);
+});
 
 test.describe("05 history dashboard", () => {
   test("lists past runs", async ({ page }) => {

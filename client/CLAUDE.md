@@ -15,9 +15,10 @@ React + Vite + TypeScript single-page app. Submits a research query to the
 ```
 client/
 ├── src/
-│   ├── routes/        # one component per screen (Query, Progress, Report, Sources, History)
-│   ├── components/    # shared UI (Topbar, Pipeline, AgentCard, Badge, Metrics, SourceItem, ReportDoc, LoadError)
+│   ├── routes/        # one component per screen (Login, Query, Progress, Report, Sources, History)
+│   ├── components/    # shared UI (Topbar, Pipeline, AgentCard, Badge, Metrics, SourceItem, ReportDoc, LoadError, RequireAuth)
 │   ├── api/           # backend contract: types · mock · http · index (selector) · fixtures
+│   ├── auth/          # dummy client-side auth: context · AuthProvider · useAuth
 │   ├── hooks/         # TanStack Query hooks (useRuns), useRunStream (SSE → cache)
 │   ├── lib/           # small helpers (format)
 │   ├── styles/        # tokens.css (design system) + global.css (ported mockup classes)
@@ -27,14 +28,23 @@ client/
 ```
 
 ## Routing
-React Router. One route per screen:
+React Router. One route per screen. All screens except `/login` are wrapped in
+`RequireAuth` and redirect to `/login` when signed out:
 | Path | Screen |
 |---|---|
+| `/login` | sign in (standalone, no topbar) |
 | `/` | 01 query / landing |
 | `/runs/:id` | 02 live progress |
 | `/runs/:id/report` | 03 report |
 | `/runs/:id/sources` | 04 sources & citations |
 | `/history` | 05 history dashboard |
+
+## Auth (dummy)
+Client-side only — no server, no real credential check. `LoginScreen` accepts any
+non-empty email + password; `AuthProvider` ([src/auth/](src/auth/)) stores the user
+in `localStorage` (key `dr.auth`) so refresh keeps the session. `RequireAuth` gates
+protected routes; the Topbar shows the email + a Log out button. Consumers use
+`useAuth()` — swap `AuthProvider` for a real backend later without touching them.
 
 ## Data flow
 - **REST via TanStack Query** for non-streaming: submit query (→ returns run id),
