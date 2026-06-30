@@ -69,7 +69,8 @@ The server layer doesn't exist yet, so the client ships with an **in-app mock
 backend** ([src/api/mock.ts](src/api/mock.ts)) that fulfills the contract below,
 including a simulated SSE run stream. It's selected by `VITE_USE_MOCK` (see
 [.env](.env)), default `1`. Set it to `0` (and run the FastAPI `server`) to use
-the real [src/api/http.ts](src/api/http.ts) client via the Vite `/api` proxy.
+the real [src/api/http.ts](src/api/http.ts) client via the Vite `/api` proxy
+(target defaults to `http://localhost:8000`; override with `VITE_SERVER_URL`).
 Everything else imports the backend only through [src/api/index.ts](src/api/index.ts).
 
 ## Screens
