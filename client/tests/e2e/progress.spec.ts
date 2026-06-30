@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { seedAuth } from "./helpers";
+
+test.beforeEach(async ({ page }) => {
+  await seedAuth(page);
+});
 
 async function startRun(page: import("@playwright/test").Page) {
   await page.goto("/");

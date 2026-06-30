@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { seedAuth } from "./helpers";
+
+test.beforeEach(async ({ page }) => {
+  await seedAuth(page);
+});
 
 // Run #4821 is seeded as a completed run in the mock backend.
 test.describe("03 report", () => {

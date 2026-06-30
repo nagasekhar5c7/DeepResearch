@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { seedAuth } from "./helpers";
+
+test.beforeEach(async ({ page }) => {
+  await seedAuth(page);
+});
 
 test.describe("01 query / landing", () => {
   test("renders prompt, controls and examples", async ({ page }) => {
