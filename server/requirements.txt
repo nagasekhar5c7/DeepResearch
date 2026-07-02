@@ -1,7 +1,18 @@
 fastapi>=0.111
 uvicorn[standard]>=0.30
 pydantic>=2.7
+python-dotenv>=1.0
+
+# engine deps (engine runs in-process inside the server)
+anthropic>=0.54.0
+langgraph>=0.2.0
+langsmith>=0.1.0
+tavily-python>=0.3.0
+
+# document export
+python-docx>=1.1
 
 # tests
 pytest>=8.2
+pytest-asyncio>=0.23
 httpx>=0.27

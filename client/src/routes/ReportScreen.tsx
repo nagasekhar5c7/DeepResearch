@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Topbar } from "../components/Topbar";
 import { Badge } from "../components/Badge";
@@ -8,9 +9,32 @@ import { SourceItem } from "../components/SourceItem";
 import { LoadError } from "../components/LoadError";
 import { useRun } from "../hooks/useRuns";
 
+async function downloadDocx(runId: string) {
+  const res = await fetch(`/api/runs/${runId}/export/docx`);
+  if (!res.ok) throw new Error("Export failed");
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `research-${runId}.docx`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export function ReportScreen() {
   const { id } = useParams<{ id: string }>();
+  const [exporting, setExporting] = useState(false);
   const { data: run, isLoading, isError } = useRun(id);
+
+  async function handleExport() {
+    if (!id || exporting) return;
+    setExporting(true);
+    try {
+      await downloadDocx(id);
+    } finally {
+      setExporting(false);
+    }
+  }
 
   if (isError) {
     return <LoadError id={id} kind="report" />;
@@ -48,7 +72,9 @@ export function ReportScreen() {
         right={
           <>
             <Badge variant="ok">Complete · {run.elapsedLabel}</Badge>
-            <button className="btn sm">Export ▾</button>
+            <button className="btn sm" onClick={handleExport} disabled={exporting}>
+              {exporting ? "Exporting…" : "Export Word"}
+            </button>
             <button className="btn sm primary">Share</button>
           </>
         }
@@ -111,8 +137,9 @@ export function ReportScreen() {
             <div className="panel tight">
               <h3>Actions</h3>
               <div className="row wrap-w">
-                <button className="btn sm">Export PDF</button>
-                <button className="btn sm">Export Markdown</button>
+                <button className="btn sm" onClick={handleExport} disabled={exporting}>
+                  {exporting ? "Exporting…" : "Export Word (.docx)"}
+                </button>
                 <button className="btn sm">Re-run deeper</button>
                 <button className="btn sm ghost">Rate ▲ ▼</button>
               </div>

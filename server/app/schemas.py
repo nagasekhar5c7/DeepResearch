@@ -15,6 +15,7 @@ class RunControls(BaseModel):
     depth: Depth = "Standard"
     effort: Effort = "high"
     max_subagents: int = Field(default=5, ge=1, le=8)
+    recency_months: int = Field(default=18, ge=1, le=36)
 
 
 class RunCreate(BaseModel):

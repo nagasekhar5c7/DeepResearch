@@ -2,6 +2,41 @@
 
 from __future__ import annotations
 
+import os
+import sys
+import types
+from pathlib import Path
+
+# ── Bootstrap ─────────────────────────────────────────────────────────────────
+# Add the repo root (DeepResearch/) to sys.path so `engine` is importable.
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+# Load .env from repo root (strips leading/trailing whitespace from values).
+try:
+    from dotenv import load_dotenv
+    load_dotenv(_REPO_ROOT / ".env", override=False)
+except ImportError:
+    pass
+
+# When uvicorn is launched from server/ as `uvicorn app.main:app`, modules are
+# registered under `app.*`.  Engine imports them as `server.app.*`.  Pre-load
+# the engine sub-modules we need, then alias `app.*` → `server.app.*` so both
+# paths resolve to the same module objects (same RunEvent class identity).
+if "app" in sys.modules and "server" not in sys.modules:
+    import app.engine.events   # noqa: PLC0415  — pre-load before aliasing
+    import app.engine.runner   # noqa: PLC0415
+
+    _server_ns = types.ModuleType("server")
+    _server_ns.__path__ = []   # mark as package
+    sys.modules.setdefault("server", _server_ns)
+    sys.modules.setdefault("server.app", sys.modules["app"])
+    for _mod_key, _mod_val in list(sys.modules.items()):
+        if _mod_key.startswith("app."):
+            sys.modules.setdefault("server." + _mod_key, _mod_val)
+# ─────────────────────────────────────────────────────────────────────────────
+
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -41,7 +76,15 @@ def create_app(
     app.state.settings = settings
     app.state.store = Store(settings.db_path)
     app.state.hub = RunHub()
-    app.state.runner = runner or StubEngineRunner(step_delay=settings.stub_step_delay)
+    if runner is None:
+        if os.getenv("ANTHROPIC_API_KEY") and os.getenv("TAVILY_API_KEY"):
+            from engine import LangGraphEngineRunner  # noqa: PLC0415
+            runner = LangGraphEngineRunner()
+            log.info("engine_runner=langgraph")
+        else:
+            runner = StubEngineRunner(step_delay=settings.stub_step_delay)
+            log.info("engine_runner=stub (set ANTHROPIC_API_KEY + TAVILY_API_KEY to use real engine)")
+    app.state.runner = runner
     app.state.tasks = set()
 
     app.add_middleware(

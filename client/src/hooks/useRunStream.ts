@@ -12,11 +12,15 @@ function reduce(run: RunDetail, ev: RunStreamEvent): RunDetail {
   switch (ev.type) {
     case "stage":
       return { ...run, stages: ev.stages };
-    case "subagent":
+    case "subagent": {
+      const exists = run.subagents.some((s) => s.id === ev.subagent.id);
       return {
         ...run,
-        subagents: run.subagents.map((s) => (s.id === ev.subagent.id ? ev.subagent : s)),
+        subagents: exists
+          ? run.subagents.map((s) => (s.id === ev.subagent.id ? ev.subagent : s))
+          : [...run.subagents, ev.subagent],
       };
+    }
     case "log":
       return { ...run, log: [...run.log, ev.entry] };
     case "metrics":

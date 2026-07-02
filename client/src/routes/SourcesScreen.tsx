@@ -5,7 +5,7 @@ import { Badge } from "../components/Badge";
 import { Metrics } from "../components/Metrics";
 import { SourceItem } from "../components/SourceItem";
 import { LoadError } from "../components/LoadError";
-import { useRun } from "../hooks/useRuns";
+import { useRun, useSources } from "../hooks/useRuns";
 import type { Source } from "../api";
 
 function bySubagent(sources: Source[]) {
@@ -22,6 +22,7 @@ export function SourcesScreen() {
   const { id } = useParams<{ id: string }>();
   const { hash } = useLocation();
   const { data: run, isLoading, isError } = useRun(id);
+  const { data: sources = [] } = useSources(id);
 
   // Honor #s<n> deep-links from the report's citation markers.
   useEffect(() => {
@@ -51,7 +52,7 @@ export function SourcesScreen() {
     );
   }
 
-  const groups = bySubagent(run.sources);
+  const groups = bySubagent(sources);
 
   return (
     <>
@@ -72,7 +73,7 @@ export function SourcesScreen() {
 
         <div className="sp-16" />
         <div className="row wrap-w">
-          <Badge variant="ok">{run.sources.length} sources</Badge>
+          <Badge variant="ok">{sources.length} sources</Badge>
           <Badge>27 claim ↔ span links</Badge>
           <span className="chip">
             Filter: <b style={{ color: "var(--text)" }}>All</b>
@@ -88,7 +89,7 @@ export function SourcesScreen() {
           <div className="panel">
             <h3>All sources</h3>
             <div className="sp-8" />
-            {run.sources.map((s) => (
+            {sources.map((s) => (
               <SourceItem key={s.n} source={s} />
             ))}
           </div>
